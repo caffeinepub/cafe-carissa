@@ -1,0 +1,151 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: "Playfair Display";
+  src: url("/assets/fonts/PlayfairDisplay.woff2") format("woff2");
+  font-weight: 400 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --radius: 0.75rem;
+
+    /* Cafe Carissa Brand Colors */
+    --cafe-green: 0.38 0.092 175;
+    --cafe-peach: 0.87 0.079 52;
+    --cafe-gold: 0.74 0.133 83;
+    --cafe-cream: 0.98 0.008 80;
+    --cafe-dark: 0.14 0 0;
+    --cafe-offwhite: 0.94 0.02 75;
+    --cafe-card: 0.99 0.012 78;
+
+    /* Semantic tokens mapped to brand palette */
+    --background: 0.98 0.008 80;
+    --foreground: 0.14 0 0;
+    --card: 0.99 0.012 78;
+    --card-foreground: 0.14 0 0;
+    --popover: 0.99 0.012 78;
+    --popover-foreground: 0.14 0 0;
+    --primary: 0.38 0.092 175;
+    --primary-foreground: 0.98 0.008 80;
+    --secondary: 0.87 0.079 52;
+    --secondary-foreground: 0.14 0 0;
+    --muted: 0.96 0.012 78;
+    --muted-foreground: 0.5 0.01 75;
+    --accent: 0.74 0.133 83;
+    --accent-foreground: 0.14 0 0;
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 0.985 0 0;
+    --border: 0.91 0.01 78;
+    --input: 0.91 0.01 78;
+    --ring: 0.74 0.133 83;
+    --chart-1: 0.38 0.092 175;
+    --chart-2: 0.74 0.133 83;
+    --chart-3: 0.87 0.079 52;
+    --chart-4: 0.646 0.222 41.116;
+    --chart-5: 0.769 0.188 70.08;
+    --sidebar: 0.99 0.012 78;
+    --sidebar-foreground: 0.14 0 0;
+    --sidebar-primary: 0.38 0.092 175;
+    --sidebar-primary-foreground: 0.98 0.008 80;
+    --sidebar-accent: 0.96 0.012 78;
+    --sidebar-accent-foreground: 0.14 0 0;
+    --sidebar-border: 0.91 0.01 78;
+    --sidebar-ring: 0.74 0.133 83;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-cafe-cream text-cafe-dark font-sans;
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-serif;
+    line-height: 1.2;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .gold-divider {
+    height: 2px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      oklch(var(--cafe-gold)),
+      transparent
+    );
+  }
+
+  .section-padding {
+    @apply py-20 md:py-24;
+  }
+
+  .container-cafe {
+    @apply max-w-6xl mx-auto px-4 md:px-8;
+  }
+
+  .btn-gold {
+    @apply bg-cafe-gold text-cafe-dark font-sans font-semibold px-6 py-3 rounded-full
+      transition-all duration-200 hover:brightness-110 hover:scale-105
+      focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cafe-gold focus-visible:ring-offset-2;
+  }
+
+  .btn-outline-cream {
+    @apply border-2 border-cafe-offwhite text-cafe-offwhite font-sans font-semibold px-6 py-3 rounded-full
+      transition-all duration-200 hover:bg-cafe-offwhite hover:text-cafe-dark
+      focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cafe-offwhite focus-visible:ring-offset-2;
+  }
+
+  .menu-card {
+    @apply bg-cafe-card rounded-2xl overflow-hidden shadow-cafe-md
+      transition-all duration-300 hover:-translate-y-1.5 hover:shadow-cafe-lg;
+  }
+
+  .scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 3px;
+    background: oklch(var(--cafe-gold));
+    z-index: 100;
+    transition: width 0.1s linear;
+  }
+}
+
+/* Marquee strip animation */
+.marquee-container {
+  overflow: hidden;
+  width: 100%;
+}
+.marquee-track {
+  display: flex;
+  animation: marquee 35s linear infinite;
+  width: max-content;
+}
+.marquee-track:hover {
+  animation-play-state: paused;
+}
