@@ -270,14 +270,14 @@ export default function Home() {
                 </em>
               </h2>
               <div className="gold-divider w-16 mt-4 mb-6" />
-              <p className="font-sans text-white text-base leading-relaxed mb-5">
+              <p className="font-sans text-black text-base leading-relaxed mb-5">
                 Cafe Carissa is more than just a café — it&apos;s a cozy escape
                 where warm ambience meets soulful vibes. Designed for comfort
                 and connection, it&apos;s the kind of place where you can slow
                 down, have meaningful conversations, or simply enjoy your own
                 quiet moment.
               </p>
-              <p className="font-sans text-cafe-dark/75 text-base leading-relaxed mb-8">
+              <p className="font-sans text-black text-base leading-relaxed mb-8">
                 With flavourful dishes and refreshing drinks crafted with care,
                 every visit feels special. From comforting meals to vibrant
                 mocktails, Cafe Carissa is all about creating an experience that
